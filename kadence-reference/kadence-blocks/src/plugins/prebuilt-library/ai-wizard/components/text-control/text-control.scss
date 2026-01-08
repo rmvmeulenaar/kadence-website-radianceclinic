@@ -1,0 +1,9 @@
+@use '../../scss/mixins.scss';
+
+.stellarwp.components-base-control {
+	.components-text-control__input {
+		&[type=text] {
+			@include mixins.input_base;
+		}
+	}
+}

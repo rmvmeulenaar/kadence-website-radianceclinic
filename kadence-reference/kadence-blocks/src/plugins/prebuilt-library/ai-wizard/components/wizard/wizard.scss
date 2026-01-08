@@ -1,0 +1,174 @@
+@use '../../scss/variables.scss';
+
+.stellarwp.components-modal__frame.components-guide {
+	max-width: 95%;
+	width: 100%;
+	max-height: 95%;
+	height: 100%;
+
+	.components-modal__content {
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* Header */
+	.components-modal__header {
+		height: 68px;
+
+		.components-button {
+			margin: 18px 26px 0 0;
+
+			svg {
+				transition: fill 0.2s ease-in;
+			}
+
+			&:hover svg {
+				fill: variables.$color-gray-400;
+			}
+		}
+
+		+ div {
+			display: flex;
+			height: 100%;
+		}
+	}
+
+	/* Header: Heading */
+	.components-modal__header-heading {
+		margin-left: 32px;
+	}
+
+	/* Container */
+	.components-guide__container {
+		margin-top: 0;
+		margin-bottom: 0;
+		flex-grow: 1;
+		min-height:calc(95vh - 136px);
+		height: calc(95vh - 136px);
+		overflow-y: auto;
+	}
+
+	/* Container: Page */
+	.components-guide__page {
+		flex-grow: 1;
+		display: block;
+		padding: 20px 0;
+	}
+
+	/* Footer */
+	.components-guide__footer {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		background: variables.$color-white;
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		margin: 0;
+		padding: 16px 32px;
+		height: 68px;
+		z-index: 10;
+	}
+
+	.components-wizard__back-button,
+	.components-wizard__forward-button,
+	.components-wizard__finish-button-container {
+		position: absolute;
+	}
+
+	.components-wizard__primary-button {
+		background: variables.$color-success;
+
+		&:hover {
+			background: variables.$color-success-dark;
+		}
+	}
+
+	.components-wizard__secondary-button {
+		background: variables.$color-white;
+		text-decoration: underline;
+		color: variables.$color-black;
+		font-size: 14px;
+		font-style: normal;
+		font-weight: 500;
+		padding: 6px 12px;
+    border-radius: 4px;
+
+		&:hover {
+			background: variables.$color-gray-200;
+			text-decoration: none;
+		}
+	}
+
+	.components-wizard__back-button {
+		left: 32px;
+	}
+
+	.components-wizard__forward-button,
+	.components-wizard__finish-button-container {
+		right: 32px;
+	}
+	.components-wizard__finish-button-container {
+		display: flex;
+		gap: 10px;
+	}
+
+	/* Page Control: Step */
+	.stellarwp.step-count {
+		height: 24px;
+		width: 24px;
+		margin-right: 6px;
+		background: variables.$color-disabled;
+		color: variables.$color-white;
+		border-radius: 12px;
+		line-height: 24px;
+		font-size: 10px;
+
+		.dashicon {
+			margin: 2px;
+			padding: 0;
+		}
+	}
+
+	/* Page Control (Stepper) */
+	.components-guide__page-control {
+		.components-button {
+			padding: 6px 8px;
+			font-size: 12px;
+			color: variables.$color-disabled;
+
+			&:disabled,
+			&:disabled:hover {
+				opacity: 1;
+				color: variables.$color-disabled !important;
+			}
+			
+			.stellarwp.step-count {
+				background: variables.$color-disabled;
+			}
+
+			&.is-complete {
+				color: variables.$color-black;
+				
+				.stellarwp.step-count {
+					background: variables.$color-black;
+				}
+			}
+
+			&.is-current {
+				color: variables.$color-primary;
+				
+				.stellarwp.step-count {
+					background: variables.$color-primary;
+				}
+			}
+		}
+	}
+
+	/* Form Style Overrides */
+	.components-base-control.stellarwp .components-base-control__field + .components-base-control__help {
+		margin-bottom: 8px;
+	}
+}
+
